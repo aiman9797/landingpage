@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meridian Advisory · Architectural Consulting</title>
+
+  <!-- fonts: Cormorant Garamond (display) + Jost (UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ----- reset & base ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0D0D0D;
+      color: #F5F0E8;
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* ----- typography ----- */
+    .display {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .display-light {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      letter-spacing: 0.02em;
+    }
+
+    .ui {
+      font-family: 'Jost', sans-serif;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+    }
+
+    .ui-medium {
+      font-family: 'Jost', sans-serif;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+    }
+
+    .ui-small {
+      font-family: 'Jost', sans-serif;
+      font-weight: 400;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .gold {
+      color: #C8A96E;
+    }
+
+    .border-gold {
+      border-color: #C8A96E;
+    }
+
+    /* ----- fixed nav (scroll-aware) ----- */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      padding: 1.5rem 2rem;
+      background: transparent;
+      transition: background 0.3s ease, padding 0.3s ease;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      backdrop-filter: blur(0px);
+    }
+
+    .navbar.scrolled {
+      background: rgba(13, 13, 13, 0.92);
+      backdrop-filter: blur(8px);
+      padding: 0.9rem 2rem;
+      border-bottom: 1px solid rgba(200, 169, 110, 0.15);
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 1.6rem;
+      color: #F5F0E8;
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-logo span {
+      color: #C8A96E;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-family: 'Jost', sans-serif;
+      font-weight: 400;
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #C8C4BC;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #F5F0E8;
+    }
+
+    .nav-cta {
+      background: #C8A96E;
+      color: #0D0D0D !important;
+      padding: 0.4rem 1.4rem;
+      border-radius: 0;
+      font-weight: 500 !important;
+      transition: background 0.2s;
+    }
+
+    .nav-cta:hover {
+      background: #b89a5e !important;
+      color: #0D0D0D !important;
+    }
+
+    /* ----- hero (ghost typography) ----- */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 8rem 0 5rem;
+      overflow: hidden;
+      border-bottom: 1px solid #2E2E2E;
+    }
+
+    /* enormous ghost wordmark — outline only */
+    .ghost-wordmark {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      transform: translateY(-50%);
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 22vw;
+      letter-spacing: -0.02em;
+      color: transparent;
+      -webkit-text-stroke: 1.5px rgba(200, 169, 110, 0.12);
+      text-stroke: 1.5px rgba(200, 169, 110, 0.12);
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+      line-height: 1;
+      opacity: 0.6;
+      z-index: 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 60%;
+      padding: 2rem 0;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Jost', sans-serif;
+      font-weight: 400;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #C8A96E;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 5rem;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: #F5F0E8;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 .gold {
+      color: #C8A96E;
+    }
+
+    .hero-desc {
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      font-size: 1.15rem;
+      color: #BFB9B0;
+      max-width: 480px;
+      margin-bottom: 2.5rem;
+      line-height: 1.7;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: #C8A96E;
+      color: #0D0D0D;
+      border: none;
+      padding: 0.8rem 2.6rem;
+      font-family: 'Jost', sans-serif;
+      font-weight: 500;
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: default;
+      transition: background 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: #b89a5e;
+    }
+
+    .btn-outline-gold {
+      background: transparent;
+      color: #F5F0E8;
+      border: 1px solid #C8A96E;
+      padding: 0.8rem 2.6rem;
+      font-family: 'Jost', sans-serif;
+      font-weight: 400;
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: default;
+      transition: background 0.2s;
+    }
+
+    .btn-outline-gold:hover {
+      background: rgba(200, 169, 110, 0.08);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 3rem;
+      margin-top: 3.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid #2E2E2E;
+    }
+
+    .hero-stats .stat {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-stats .stat-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 2.4rem;
+      color: #F5F0E8;
+      line-height: 1;
+    }
+
+    .hero-stats .stat-label {
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #8A847C;
+      margin-top: 0.2rem;
+    }
+
+    /* ----- marquee strip ----- */
+    .marquee-strip {
+      border-bottom: 1px solid #2E2E2E;
+      padding: 1.2rem 0;
+      overflow: hidden;
+      background: #0D0D0D;
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 3.5rem;
+      animation: scrollMarquee 26s linear infinite;
+      width: max-content;
+    }
+
+    .marquee-track span {
+      font-family: 'Jost', sans-serif;
+      font-weight: 400;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #8A847C;
+      white-space: nowrap;
+    }
+
+    .marquee-track .gold-dot {
+      color: #C8A96E;
+      margin: 0 0.4rem;
+    }
+
+    @keyframes scrollMarquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ----- about section ----- */
+    .about {
+      padding: 5rem 0;
+      border-bottom: 1px solid #2E2E2E;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+    }
+
+    .about-text h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 3.2rem;
+      line-height: 1.1;
+      color: #F5F0E8;
+      margin-bottom: 1.5rem;
+    }
+
+    .about-text p {
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      color: #BFB9B0;
+      font-size: 1.05rem;
+      line-height: 1.8;
+      margin-bottom: 1.2rem;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-content: start;
+    }
+
+    .about-metric {
+      border-left: 2px solid #C8A96E;
+      padding-left: 1.2rem;
+    }
+
+    .about-metric .number {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 2.6rem;
+      color: #F5F0E8;
+      line-height: 1;
+    }
+
+    .about-metric .label {
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #8A847C;
+      margin-top: 0.2rem;
+    }
+
+    /* ----- services grid (6 cards) ----- */
+    .services {
+      padding: 5rem 0;
+      border-bottom: 1px solid #2E2E2E;
+    }
+
+    .services-header {
+      margin-bottom: 3.5rem;
+    }
+
+    .services-header h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 2.8rem;
+      color: #F5F0E8;
+    }
+
+    .services-header p {
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      color: #8A847C;
+      font-size: 1rem;
+      max-width: 500px;
+      margin-top: 0.3rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background: #1A1A1A;
+      padding: 2rem 1.8rem;
+      border-left: 3px solid transparent;
+      transition: border-color 0.25s, background 0.2s;
+      cursor: default;
+    }
+
+    .service-card:hover {
+      border-left-color: #C8A96E;
+      background: #222222;
+    }
+
+    .service-card .number {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: 0.9rem;
+      color: #C8A96E;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.6rem;
+    }
+
+    .service-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 1.5rem;
+      color: #F5F0E8;
+      margin-bottom: 0.5rem;
+    }
+
+    .service-card p {
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      font-size: 0.9rem;
+      color: #BFB9B0;
+      line-height: 1.6;
+    }
+
+    /* ----- process (roman numerals) ----- */
+    .process {
+      padding: 5rem 0;
+      border-bottom: 1px solid #2E2E2E;
+    }
+
+    .process-header {
+      margin-bottom: 3.5rem;
+    }
+
+    .process-header h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 2.8rem;
+      color: #F5F0E8;
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+    }
+
+    .process-step .roman {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: 1.6rem;
+      color: #C8A96E;
+      margin-bottom: 0.4rem;
+    }
+
+    .process-step h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 1.2rem;
+      color: #F5F0E8;
+      margin-bottom: 0.3rem;
+    }
+
+    .process-step p {
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      font-size: 0.85rem;
+      color: #8A847C;
+      line-height: 1.6;
+    }
+
+    /* ----- testimonial (full-bleed) ----- */
+    .testimonial-full {
+      background: #1A1A1A;
+      padding: 4.5rem 2rem;
+      border-top: 1px solid #2E2E2E;
+      border-bottom: 1px solid #2E2E2E;
+      margin: 0;
+      width: 100%;
+    }
+
+    .testimonial-full blockquote {
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .testimonial-full blockquote p {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: 2.2rem;
+      line-height: 1.4;
+      color: #F5F0E8;
+      letter-spacing: -0.01em;
+    }
+
+    .testimonial-full blockquote .attribution {
+      font-family: 'Jost', sans-serif;
+      font-weight: 400;
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #8A847C;
+      margin-top: 1.5rem;
+    }
+
+    .testimonial-full blockquote .attribution span {
+      color: #C8A96E;
+    }
+
+    /* ----- clients ----- */
+    .clients {
+      padding: 4rem 0;
+      border-bottom: 1px solid #2E2E2E;
+    }
+
+    .clients-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .clients-header h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 500;
+      font-size: 1.8rem;
+      color: #F5F0E8;
+      letter-spacing: 0.02em;
+    }
+
+    .clients-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2rem;
+      align-items: center;
+      justify-items: center;
+    }
+
+    .client-item {
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #4A4742;
+      transition: color 0.2s;
+      cursor: default;
+    }
+
+    .client-item:hover {
+      color: #C8A96E;
+    }
+
+    /* ----- CTA (with ghost element) ----- */
+    .cta-section {
+      padding: 5rem 0;
+      border-bottom: 1px solid #2E2E2E;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-ghost {
+      position: absolute;
+      right: -2rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 18vw;
+      color: transparent;
+      -webkit-text-stroke: 1.2px rgba(200, 169, 110, 0.07);
+      text-stroke: 1.2px rgba(200, 169, 110, 0.07);
+      pointer-events: none;
+      user-select: none;
+      line-height: 1;
+      opacity: 0.5;
+      letter-spacing: -0.02em;
+    }
+
+    .cta-content {
+      position: relative;
+      z-index: 1;
+      max-width: 55%;
+    }
+
+    .cta-content h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 3.2rem;
+      color: #F5F0E8;
+      line-height: 1.1;
+      margin-bottom: 1.2rem;
+    }
+
+    .cta-content p {
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      color: #BFB9B0;
+      font-size: 1.05rem;
+      max-width: 440px;
+      margin-bottom: 2rem;
+    }
+
+    /* ----- footer ----- */
+    .footer {
+      padding: 4rem 0 3rem;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 2.5rem;
+    }
+
+    .footer h5 {
+      font-family: 'Jost', sans-serif;
+      font-weight: 500;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #F5F0E8;
+      margin-bottom: 1rem;
+    }
+
+    .footer p,
+    .footer a {
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      font-size: 0.9rem;
+      color: #8A847C;
+      text-decoration: none;
+      display: block;
+      margin-bottom: 0.4rem;
+      transition: color 0.2s;
+    }
+
+    .footer a:hover {
+      color: #F5F0E8;
+    }
+
+    .footer .brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 1.6rem;
+      color: #F5F0E8;
+      margin-bottom: 0.6rem;
+    }
+
+    .footer .brand span {
+      color: #C8A96E;
+    }
+
+    .footer .copyright {
+      font-size: 0.75rem;
+      color: #4A4742;
+      margin-top: 1rem;
+    }
+
+    /* ----- responsive ----- */
+    @media (max-width: 1024px) {
+      .hero-content {
+        max-width: 75%;
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .process-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .clients-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .footer {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .hero-content {
+        max-width: 100%;
+      }
+
+      .hero h1 {
+        font-size: 3.6rem;
+      }
+
+      .about {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .process-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+      }
+
+      .hero-stats {
+        flex-wrap: wrap;
+        gap: 1.8rem;
+      }
+
+      .cta-content {
+        max-width: 100%;
+      }
+
+      .cta-ghost {
+        font-size: 28vw;
+        right: -4rem;
+      }
+
+      .ghost-wordmark {
+        font-size: 30vw;
+        opacity: 0.25;
+      }
+
+      .testimonial-full blockquote p {
+        font-size: 1.6rem;
+      }
+
+      .clients-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .navbar {
+        padding: 1rem 1.5rem;
+      }
+
+      .nav-links {
+        gap: 1.2rem;
+      }
+
+      .nav-links a {
+        font-size: 0.7rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 0 1.2rem;
+      }
+
+      .hero h1 {
+        font-size: 2.6rem;
+      }
+
+      .hero-desc {
+        font-size: 1rem;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .hero-actions .btn-primary,
+      .hero-actions .btn-outline-gold {
+        width: 100%;
+        text-align: center;
+      }
+
+      .about-text h2 {
+        font-size: 2.4rem;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 1.2rem;
+      }
+
+      .services-header h2 {
+        font-size: 2.2rem;
+      }
+
+      .process-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .testimonial-full blockquote p {
+        font-size: 1.3rem;
+      }
+
+      .clients-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 1.2rem;
+      }
+
+      .cta-content h2 {
+        font-size: 2.4rem;
+      }
+
+      .cta-ghost {
+        font-size: 32vw;
+        right: -5rem;
+      }
+
+      .navbar {
+        flex-wrap: wrap;
+        gap: 0.6rem;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.8rem;
+      }
+
+      .hero-stats .stat-number {
+        font-size: 1.8rem;
+      }
+
+      .stat-label {
+        font-size: 0.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAV ===== -->
+  <nav class="navbar" id="navbar">
+    <a href="#" class="nav-logo">Meridian<span>.</span></a>
+    <div class="nav-links">
+      <a href="#">Work</a>
+      <a href="#">Services</a>
+      <a href="#">Process</a>
+      <a href="#">Insights</a>
+      <a href="#" class="nav-cta">Inquire</a>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <!-- ghost wordmark -->
+    <div class="ghost-wordmark">MERIDIAN</div>
+
+    <div class="container hero-content">
+      <div class="hero-eyebrow">Architectural advisory</div>
+      <h1>
+        Where vision<br />
+        <span class="gold">meets structure</span>
+      </h1>
+      <p class="hero-desc">
+        Strategic consulting for developers, investors, and public agencies —
+        from concept to completion.
+      </p>
+      <div class="hero-actions">
+        <a class="btn-primary">Start a project</a>
+        <a class="btn-outline-gold">Our approach</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-number">140+</span>
+          <span class="stat-label">Projects delivered</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">12</span>
+          <span class="stat-label">Countries</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">4.8</span>
+          <span class="stat-label">Client rating</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MARQUEE ===== -->
+  <div class="marquee-strip">
+    <div class="container" style="padding:0 2rem; overflow:hidden;">
+      <div class="marquee-track">
+        <span>Urban strategy <span class="gold-dot">◆</span> Feasibility <span class="gold-dot">◆</span> Zoning &amp; entitlements <span class="gold-dot">◆</span> Design leadership <span class="gold-dot">◆</span> Sustainability advisory <span class="gold-dot">◆</span> Public‑private partnerships <span class="gold-dot">◆</span> Urban strategy <span class="gold-dot">◆</span> Feasibility <span class="gold-dot">◆</span> Zoning &amp; entitlements <span class="gold-dot">◆</span> Design leadership <span class="gold-dot">◆</span> Sustainability advisory <span class="gold-dot">◆</span> Public‑private partnerships</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ABOUT ===== -->
+  <div class="container">
+    <section class="about">
+      <div class="about-text">
+        <h2>Built on <span class="gold">precision</span></h2>
+        <p>
+          Meridian Advisory works at the intersection of architecture, finance,
+          and urban policy. We bridge the gap between ambitious design and
+          deliverable reality.
+        </p>
+        <p>
+          Our team brings decades of experience across mixed‑use, cultural,
+          and infrastructure projects — always with a focus on long‑term value.
+        </p>
+      </div>
+      <div class="about-grid">
+        <div class="about-metric">
+          <span class="number">$2.8B</span>
+          <span class="label">Portfolio value</span>
+        </div>
+        <div class="about-metric">
+          <span class="number">22</span>
+          <span class="label">Years practice</span>
+        </div>
+        <div class="about-metric">
+          <span class="number">94%</span>
+          <span class="label">Repeat clients</span>
+        </div>
+        <div class="about-metric">
+          <span class="number">6</span>
+          <span class="label">Global offices</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== SERVICES ===== -->
+  <div class="container">
+    <section class="services">
+      <div class="services-header">
+        <h2>Advisory <span class="gold">services</span></h2>
+        <p>Specialist guidance across the entire development lifecycle.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="number">01</div>
+          <h3>Feasibility &amp; due diligence</h3>
+          <p>Site analysis, financial modelling, and risk assessment.</p>
+        </div>
+        <div class="service-card">
+          <div class="number">02</div>
+          <h3>Entitlements &amp; approvals</h3>
+          <p>Zoning strategy, community engagement, and permitting.</p>
+        </div>
+        <div class="service-card">
+          <div class="number">03</div>
+          <h3>Design leadership</h3>
+          <p>Curating architect teams and managing the design process.</p>
+        </div>
+        <div class="service-card">
+          <div class="number">04</div>
+          <h3>Technical advisory</h3>
+          <p>Structural, MEP, and sustainability systems integration.</p>
+        </div>
+        <div class="service-card">
+          <div class="number">05</div>
+          <h3>Procurement &amp; cost</h3>
+          <p>Value engineering, tendering, and contract negotiation.</p>
+        </div>
+        <div class="service-card">
+          <div class="number">06</div>
+          <h3>Asset repositioning</h3>
+          <p>Adaptive reuse and repositioning strategies for existing assets.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== PROCESS ===== -->
+  <div class="container">
+    <section class="process">
+      <div class="process-header">
+        <h2>Our <span class="gold">process</span></h2>
+      </div>
+      <div class="process-grid">
+        <div class="process-step">
+          <div class="roman">I</div>
+          <h4>Discover</h4>
+          <p>Deep‑dive into your vision, site, and market context.</p>
+        </div>
+        <div class="process-step">
+          <div class="roman">II</div>
+          <h4>Strategise</h4>
+          <p>Define the critical path, risk profile, and success metrics.</p>
+        </div>
+        <div class="process-step">
+          <div class="roman">III</div>
+          <h4>Execute</h4>
+          <p>Lead the delivery team with precision and accountability.</p>
+        </div>
+        <div class="process-step">
+          <div class="roman">IV</div>
+          <h4>Evolve</h4>
+          <p>Post‑occupancy evaluation and long‑term asset stewardship.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== TESTIMONIAL (full‑bleed) ===== -->
+  <div class="testimonial-full">
+    <blockquote>
+      <p>
+        “Meridian turned a complex urban site into a landmark project.
+        Their technical depth and diplomatic skill were essential.”
+      </p>
+      <div class="attribution">
+        — Elena Vogt, <span>Development Director · Axiom Group</span>
+      </div>
+    </blockquote>
+  </div>
+
+  <!-- ===== CLIENTS ===== -->
+  <div class="container">
+    <section class="clients">
+      <div class="clients-header">
+        <h3>Trusted by</h3>
+      </div>
+      <div class="clients-grid">
+        <span class="client-item">Axiom Group</span>
+        <span class="client-item">Urban Core</span>
+        <span class="client-item">Parkside RE</span>
+        <span class="client-item">Civic Trust</span>
+        <span class="client-item">Vanguard Dev</span>
+        <span class="client-item">Terra Firma</span>
+        <span class="client-item">Modus</span>
+        <span class="client-item">Hexagon</span>
+        <span class="client-item">Riverside</span>
+        <span class="client-item">Lumina</span>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== CTA ===== -->
+  <div class="container">
+    <section class="cta-section">
+      <div class="cta-ghost">Begin.</div>
+      <div class="cta-content">
+        <h2>Ready to build <span class="gold">with clarity</span></h2>
+        <p>Start a conversation with our senior advisors. No obligation, just insight.</p>
+        <a class="btn-primary">Speak with us</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <div class="container">
+    <footer class="footer">
+      <div>
+        <div class="brand">Meridian<span>.</span></div>
+        <p style="font-size:0.9rem; max-width:260px;">Architectural advisory for the built environment.</p>
+        <p class="copyright">© 2026 Meridian Advisory</p>
+      </div>
+      <div>
+        <h5>Services</h5>
+        <a href="#">Feasibility</a>
+        <a href="#">Design</a>
+        <a href="#">Technical</a>
+        <a href="#">Procurement</a>
+      </div>
+      <div>
+        <h5>Company</h5>
+        <a href="#">About</a>
+        <a href="#">Team</a>
+        <a href="#">Careers</a>
+        <a href="#">Contact</a>
+      </div>
+      <div>
+        <h5>Connect</h5>
+        <a href="#">LinkedIn</a>
+        <a href="#">Instagram</a>
+        <a href="#">Newsletter</a>
+        <a href="#">Press</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===== scroll-aware nav ===== -->
+  <script>
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+  </script>
+
+</body>
+</html>
